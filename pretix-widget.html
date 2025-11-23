@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+
+  <!-- Pretix CSS – ohne crossorigin, event-spezifische URL -->
+  <link rel="stylesheet"
+        href="https://pretix.eu/laendlespeeddate/jan26/widget/v2.css">
+
+  <!-- Pretix JS – ohne crossorigin -->
+  <script src="https://pretix.eu/widget/v2.de-informal.js"></script>
+
+  <title>Pretix Widget</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      height: 100%;
+    }
+  </style>
+
+  <script>
+    // URL-Parameter holen: ?event=...&items=...
+    function getUrlParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const event = getUrlParam("event");
+      const items = getUrlParam("items");
+
+      const widget = document.createElement("pretix-widget");
+
+      if (event) widget.setAttribute("event", event);
