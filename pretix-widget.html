@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
 
-  <link rel="stylesheet" 
-        href="https://pretix.eu/widget/v2.css">
+  <!-- Richtige, event-spezifische Pretix-CSS -->
+  <link rel="stylesheet"
+        href="https://pretix.eu/laendlespeeddate/jan26/widget/v2.css">
 
-  <script src="https://pretix.eu/widget/v2.de-informal.js"></script>
+  <!-- Richtiger Pretix-JS Loader (NEU!) -->
+  <script src="https://pretix.eu/widget/v2.de.js"></script>
 
   <title>Pretix Widget</title>
 
@@ -20,7 +22,7 @@
   </style>
 
   <script>
-    // Event & Items dynamisch aus der URL holen
+    // URL-Parameter holen
     function param(name) {
       return new URLSearchParams(window.location.search).get(name);
     }
@@ -38,5 +40,7 @@
     });
   </script>
 </head>
-<body></body>
+
+<body>
+</body>
 </html>
